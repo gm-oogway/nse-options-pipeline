@@ -33,8 +33,8 @@ Sell the at-the-money call + put 5 trading days before each expiry, hold to expi
 | best trade, points | 680 | 550 |
 | t-statistic of the mean | -1.06 | 1.04 |
 
-A t-statistic above about 2 means the average is unlikely to be luck. Costs (brokerage, STT, slippage of a few
-points per round trip) come out of every trade, so compare the average P&L with a realistic cost before calling it profitable.
+A t-statistic above about 2 would mean the average is unlikely to be luck. I have not subtracted costs (brokerage, STT,
+slippage of a few points per round trip), so the real result would be lower than these numbers.
 
 ![](2_straddle_backtest.png)
 

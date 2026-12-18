@@ -110,8 +110,8 @@ Sell the at-the-money call + put {meta['days_before']} trading days before each 
 | best trade, points | {n['best_pts']:.0f} | {h['best_pts']:.0f} |
 | t-statistic of the mean | {n['t_stat']:.2f} | {h['t_stat']:.2f} |
 
-A t-statistic above about 2 means the average is unlikely to be luck. Costs (brokerage, STT, slippage of a few
-points per round trip) come out of every trade, so compare the average P&L with a realistic cost before calling it profitable.
+A t-statistic above about 2 would mean the average is unlikely to be luck. I have not subtracted costs (brokerage, STT,
+slippage of a few points per round trip), so the real result would be lower than these numbers.
 
 ![]({charts['straddle']})
 

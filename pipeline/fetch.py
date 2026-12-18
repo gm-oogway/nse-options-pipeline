@@ -6,7 +6,7 @@ Two kinds of data:
     (every future and every option strike), with prices, volume and open interest.
     Good for HISTORY: years of daily data.
   * Live option chain: what NSE's option-chain web page shows right now.
-    Good for a SNAPSHOT of today. Save one every day and you build your own history.
+    Good for a SNAPSHOT of today. Saving one every day builds up an intraday history.
 
 Sources tried, in order, for each bhavcopy day:
   1. nse_udiff  : NSE's current file format (BhavCopy_NSE_FO_0_0_0_YYYYMMDD_F_0000.csv.zip)
@@ -15,7 +15,7 @@ Sources tried, in order, for each bhavcopy day:
                   Used only when NSE cannot be reached, e.g. from a cloud machine outside India.
 
 NSE sits behind Akamai bot protection, which blocks clients by their TLS fingerprint.
-`pip install curl_cffi` lets Python look like a real Chrome browser; without it we fall
+`pip install curl_cffi` lets Python look like a real Chrome browser; without it the code falls
 back to plain `requests`, which works for the archive files on most home networks.
 """
 from __future__ import annotations
@@ -48,7 +48,7 @@ LEGACY_URL = "https://nsearchives.nseindia.com/content/historical/DERIVATIVES/{y
 MIRROR_URL = ("https://raw.githubusercontent.com/developerjava80-afk/strategy-squad/main/"
               "data/bhavcopy/historical/derivatives/fo{dd}{mon}{y}bhav.csv")
 
-# Our standard columns (NSE's old bhavcopy names; every source is converted to these)
+# Standard columns (NSE's old bhavcopy names; every source is converted to these)
 COLS = ["INSTRUMENT", "SYMBOL", "EXPIRY_DT", "STRIKE_PR", "OPTION_TYP", "OPEN", "HIGH", "LOW",
         "CLOSE", "SETTLE_PR", "CONTRACTS", "OPEN_INT", "CHG_IN_OI", "TIMESTAMP"]
 UDIFF_MAP = {"TckrSymb": "SYMBOL", "XpryDt": "EXPIRY_DT", "StrkPric": "STRIKE_PR", "OptnTp": "OPTION_TYP",
